@@ -1,0 +1,27 @@
+Email Router Product Specification (MVP)
+
+Objective:
+Route inbound emails to the correct team or workflow quickly and securely.
+
+Key Requirements:
+- Latency: < 200ms routing decision target
+- Privacy-first: do not store PII beyond transient processing
+- Supported providers: Google Workspace, Microsoft 365, Generic IMAP/SMTP
+- Rule engine: metadata (sender, subject, recipients), simple keyword, domain rules
+- Audit logs: decision trail without sensitive content retention
+- Admin console: CRUD for routing rules, role-based access
+- Reliability: 99.9% monthly availability target
+
+Non-Functional Constraints:
+- Observability: metrics and alerting for failed routing
+- Security: scoped access tokens, encrypted configs, principle of least privilege
+- Scalability: handle 50 RPS sustained, burst to 200 RPS
+
+Integrations:
+- Ticketing (e.g., JIRA, ServiceNow) via webhooks
+- Slack/MS Teams notifications per route
+
+Success Metrics:
+- % of correctly routed emails
+- Mean routing latency
+- Rule change lead time

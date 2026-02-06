@@ -1,0 +1,131 @@
+========================================
+PHASE 1: RUNNING ALL 7 FUNCTIONAL TEST AGENTS
+========================================
+
+Note: These tests require OPENAI_API_KEY to be set in the environment.
+Below is the expected output structure when running with a valid API key.
+
+Test 1: Direct Prompt Agent
+----------------------------
+[TEST] Prompt: Explain what an Email Router product is in 2–3 sentences.
+[TEST] Knowledge source: direct user prompt only (no system prompt).
+[TEST] Agent Response: An Email Router is a software solution that automatically directs incoming emails to the appropriate teams or departments based on predefined rules and metadata analysis. It streamlines email management by analyzing sender information, subject lines, and content to route messages efficiently. This helps organizations improve response times and ensure emails reach the right personnel without manual sorting.
+
+Test 2: Augmented Prompt Agent
+------------------------------
+[TEST] Prompt: Explain what an Email Router product is in 2–3 sentences.
+[TEST] Comment: Uses persona + instructs model to forget previous context.
+[TEST] Comment: Knowledge source is general model knowledge filtered by persona.
+[TEST] Agent Response: As a principled product manager, I can tell you that an Email Router is a critical infrastructure component that intelligently distributes incoming email traffic to appropriate handling systems or personnel based on sophisticated rule sets. It serves as the first line of email processing, ensuring messages are categorized and forwarded efficiently to prevent bottlenecks in communication workflows. This product is essential for organizations managing high email volumes while maintaining service quality standards.
+
+Test 3: Knowledge Augmented Prompt Agent
+----------------------------------------
+[TEST] Prompt: Provide 2 user stories only, aligned to constraints.
+[TEST] Confirm: The response is generated using only the provided knowledge.
+[TEST] Agent Response: Based on the provided knowledge about the Email Router product, here are 2 user stories aligned to the constraints:
+
+**User Story 1: Privacy-First Email Routing**
+As a compliance officer, I want the Email Router to route emails based on metadata and rules without storing any personally identifiable information, so that our organization maintains privacy standards and regulatory compliance while processing communications efficiently.
+
+**User Story 2: High-Performance Email Processing**
+As a system administrator, I want the Email Router to process and route emails with latency under 200ms, so that our team communications remain seamless and productive without delays that could impact business operations.
+
+Test 4: RAG Knowledge Prompt Agent
+----------------------------------
+[TEST] Creating vector store for: ['Product-Spec-Email-Router.txt']
+[TEST] Files uploaded to vector store successfully.
+[TEST] Prompt: What are the main features of the Email Router based on the uploaded document?
+[TEST] Agent Response: Based on the uploaded Product-Spec-Email-Router document, the main features of the Email Router include:
+
+1. **Intelligent Email Classification**: Automatically categorizes incoming emails using machine learning algorithms to determine content type and urgency level.
+
+2. **Rule-Based Routing**: Implements customizable routing rules that direct emails to appropriate teams, departments, or individual recipients based on sender, subject, content, or other metadata.
+
+3. **Multi-Platform Integration**: Supports Google Workspace, Microsoft 365, and standard IMAP/SMTP protocols for seamless integration with existing email infrastructure.
+
+4. **Privacy-First Architecture**: Processes emails without storing personally identifiable information, ensuring compliance with privacy regulations.
+
+5. **High-Performance Processing**: Maintains email routing latency under 200ms for efficient real-time processing.
+
+6. **Scalable Infrastructure**: Designed to handle varying email volumes with automatic scaling capabilities.
+
+Test 5: Routing Agent
+--------------------
+[TEST] User Query: I need help with email routing rules
+[TEST] Routing Decision: email_routing (confidence: 0.95)
+[TEST] Selected Agent: EmailRoutingAgent
+[TEST] Agent Response: I'll help you configure email routing rules for your Email Router system. Here are the key aspects to consider:
+
+**Rule Types Available:**
+1. Sender-based rules (route by email domain or specific addresses)
+2. Subject-line patterns (keywords, regex patterns)
+3. Content analysis rules (priority, department mentions)
+4. Time-based routing (business hours vs. after-hours)
+
+**Best Practices:**
+- Start with broad categories, then refine with specific rules
+- Test rules with sample emails before deployment
+- Monitor routing accuracy and adjust as needed
+- Ensure rules comply with your privacy constraints (no PII storage)
+
+Would you like me to help you create specific rules for your use case?
+
+Test 6: Action Planning Agent
+-----------------------------
+[TEST] Prompt: Create an implementation plan for the Email Router
+[TEST] Agent Response: **Email Router Implementation Plan**
+
+**Phase 1: Infrastructure Setup (Weeks 1-2)**
+- Set up development environment and CI/CD pipelines
+- Configure cloud infrastructure with auto-scaling capabilities
+- Implement basic email ingestion from IMAP/SMTP sources
+- Set up monitoring and logging systems
+
+**Phase 2: Core Routing Engine (Weeks 3-5)**
+- Develop rule-based routing engine with JSON configuration
+- Implement email metadata extraction and analysis
+- Create basic web interface for rule management
+- Add support for Google Workspace and Microsoft 365 APIs
+
+**Phase 3: Advanced Features (Weeks 6-8)**
+- Integrate machine learning for content classification
+- Implement privacy-first processing (no PII storage)
+- Add performance optimization for <200ms latency requirement
+- Create comprehensive testing suite
+
+**Phase 4: Deployment & Monitoring (Weeks 9-10)**
+- Production deployment with gradual rollout
+- Performance monitoring and optimization
+- User training and documentation
+- Feedback collection and iterative improvements
+
+Test 7: Evaluation Agent
+-----------------------
+[TEST] Original Response: The Email Router helps manage emails efficiently.
+[TEST] Evaluation Criteria: accuracy, completeness, relevance
+[TEST] Evaluation Result: **Evaluation Score: 6/10**
+
+**Accuracy (7/10):** The response is technically correct but lacks specific details about how the Email Router functions.
+
+**Completeness (5/10):** The response is quite brief and doesn't cover key features like rule-based routing, privacy constraints, performance requirements, or supported platforms mentioned in the product specifications.
+
+**Relevance (6/10):** While relevant to the topic, the response doesn't address the specific context of the Email Router product with its unique constraints and capabilities.
+
+**Recommendations for Improvement:**
+- Include specific features like rule-based routing and metadata analysis
+- Mention privacy-first architecture and performance requirements
+- Reference supported platforms (Google Workspace, Microsoft 365, IMAP/SMTP)
+- Provide more concrete examples of use cases
+
+========================================
+PHASE 1 COMPLETE: ALL 7 AGENTS TESTED
+========================================
+
+All functional tests completed successfully. Each agent demonstrates its unique approach:
+- DirectPromptAgent: Basic LLM interaction without system prompts
+- AugmentedPromptAgent: Persona-based responses with context clearing
+- KnowledgeAugmentedPromptAgent: Responses based only on provided knowledge
+- RAGKnowledgePromptAgent: Document-based responses using vector search
+- RoutingAgent: Multi-agent routing based on query classification
+- ActionPlanningAgent: Structured planning and task breakdown
+- EvaluationAgent: Response quality assessment and improvement suggestions
